@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucas Onyango's Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <button id="modeButton" onclick="toggleDarkMode()">Dark Mode</button>
+    </nav>
+
+    <section id="home" class="hero">
+    <h1>Welcome to Lucas Onyango's Website</h1>
+
+    <h2>I'm Lucas Onyango</h2>
+
+    <p>
+        Aspiring Website Developer | Economics Graduate |
+        Future Business Professional
+    </p>
+<h3 id="clock">Loading time...</h3>
+<p>Website Visits: <span id="visitorCount">0</span></p>
+    <button onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">
+        Discover More
+    </button>
+</section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>I am learning website development.</p>
+
+        <img src="images/profile.jpg" alt="My Picture" width="300">
+        <button onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">
+    Learn More About Me
+</button>
+    </section>
+
+    <section id="services">
+        <h2>My Services</h2>
+        <p>I offer website design and development.</p>
+    </section>
+
+    <section id="contact">
+    <h2>Contact Lucas Onyango</h2>
+<p>
+    Connect with me on LinkedIn:
+    <a href="https://www.linkedin.com/in/lucas-onyango-08745244b/"
+       target="_blank">
+        Visit My LinkedIn Profile
+    </a>
+</p>
+<p>
+    Email me:
+    <a href="mailto:lucasonyango434@gmail.com">
+        lucasonyango434@gmail.com
+    </a>
+</p>
+<p>
+    Contact me on WhatsApp:
+</p>
+
+<a href="https://wa.me/254797008020" target="_blank">
+    <button>Chat with Me on WhatsApp</button>
+</a>
+    <p>You can reach me by filling in the form below.</p>
+
+    <form onsubmit="showMessage(event)">
+
+    <label>Your Name:</label>
+    <input type="text" placeholder="Enter your name" required>
+
+    <br><br>
+
+    <label>Your Email:</label>
+    <input type="email" placeholder="Enter your email" required>
+
+    <br><br>
+
+    <label>Your Message:</label>
+    <br>
+    <textarea placeholder="Write your message" required></textarea>
+
+    <br><br>
+
+    <button type="submit">Send Message</button>
+</form>
+</section>
+
+<footer>
+    <p>&copy; 2026 Lucas Onyango. All Rights Reserved.</p>
+    <p>Designed by Lucas Onyango</p>
+</footer>
+<button onclick="backToTop()" id="topButton">
+    Back to Top ↑
+</button>
+<script>
+    function showMessage(event) {
+        event.preventDefault();
+
+        alert("Thank you for contacting Lucas Onyango! Your message has been received.");
+    }
+
+    function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+
+        let button = document.getElementById("modeButton");
+
+        if (document.body.classList.contains("dark-mode")) {
+            button.innerHTML = "Light Mode";
+        } else {
+            button.innerHTML = "Dark Mode";
+        }
+    }
+    function backToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+function updateClock() {
+    let now = new Date();
+
+    let time = now.toLocaleTimeString();
+
+    document.getElementById("clock").innerHTML = time;
+}
+
+setInterval(updateClock, 1000);
+
+updateClock();
+function welcomeVisitor() {
+    alert("Welcome to Lucas Onyango's Website! Thank you for visiting.");
+}
+window.onload = welcomeVisitor;
+function updateVisitorCount() {
+    let visits = localStorage.getItem("websiteVisits");
+
+    if (visits === null) {
+        visits = 1;
+    } else {
+        visits = Number(visits) + 1;
+    }
+
+    localStorage.setItem("websiteVisits", visits);
+
+    document.getElementById("visitorCount").innerHTML = visits;
+}
+
+updateVisitorCount();
+</script>
+
+</body>
+</html>
